@@ -24,13 +24,18 @@
 #    #ffd439  valor secundario (cantidades, puestos, horas)
 # ============================================================================
 
-# Bloque icono + etiqueta + bullet. Se insertan con <pre:nombre>.
+# Prefijos. Se insertan con <pre:nombre>.
+# Desde el 2026-10-08 TODOS los mensajes de Pesca llevan el prefijo general de MineToy
+# (el mismo de Core-ZMenu, AirCore y Core-Vote): «ᴍɪɴᴇᴛᴏʏ »». Los cinco nombres antiguos
+# (pesca, torneo, error, banco, sistema) se conservan como alias del mismo bloque para no
+# tocar cada linea; si algun dia se quiere volver a distinguirlos, basta con cambiarlos aqui.
 prefixes:
-  pesca: ' 🎣 <reset><#5ec8d8><bold>pesca <reset><#6d6d6d>• '
-  torneo: ' 🏆 <reset><#ffb01f><bold>torneo <reset><#6d6d6d>• '
-  error: ' ✘ <reset><#c93434><bold>error <reset><#6d6d6d>• '
-  banco: ' ⛃ <reset><#85bb65><bold>banco <reset><#6d6d6d>• '
-  sistema: ' ✔ <reset><#fae7b5><bold>sistema <reset><#6d6d6d>• '
+  minetoy: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  pesca: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  torneo: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  error: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  banco: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  sistema: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
 
 # ---------------------------------------------------------------------------
 #  El pez como objeto
@@ -65,13 +70,10 @@ fishing:
 #  Torneo
 # ---------------------------------------------------------------------------
 tournament:
+  # Una sola linea con el prefijo general de MineToy. `/warp pesca` va entre acentos
+  # graves para que el nombre del warp no pase a versalitas y siga siendo tecleable.
   start:
-    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '<pre:torneo><white>ha empezado el torneo de pesca'
-    - ' <#6d6d6d>• <white>duracion <reset><#fc54fc><duracion>'
-    - ' <#6d6d6d>• <white>pesca en <reset><#b6d9d8>`/warp pesca`'
-    - ' <#6d6d6d>• <white>clasificacion en <reset><#b6d9d8>`/pesca top`'
-    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    - '<pre:minetoy><white>¡el torneo de pesca comenzo en el <reset><#b6d9d8>`/warp pesca`<reset><white>!'
 
   reminder: '<pre:torneo><white>quedan <reset><#fc54fc><tiempo> <reset><white>de torneo'
 
@@ -83,6 +85,7 @@ tournament:
     - ' <#6d6d6d>• <white>ganador <reset><#ffb01f><jugador>'
     - ' <#6d6d6d>• <white>puntos <reset><#b6d9d8><puntos> <reset><#6d6d6d>en <reset><#ffd439><capturas> <reset><#6d6d6d>capturas'
     - ' <#6d6d6d>• <white>proximo torneo en <reset><#fc54fc><proximo>'
+    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
 
   end-runner-up: ' <#6d6d6d>• <reset><#6d6d6d><puesto>. <reset><#b6d9d8><jugador> <reset><#6d6d6d>— <reset><#ffd439><puntos> <reset><#6d6d6d>pts'
 
@@ -132,9 +135,11 @@ gui:
 
   bait-lore:
     - '<#ffd439>✦ <reset><#ffd439>cebo especial'
-    - '<#6d6d6d>1 de cada <reset><#ffd439><probabilidad> <reset><#6d6d6d>capturas mejora'
-    - '<#6d6d6d>sube <reset><#ffd439><escalones> <reset><#6d6d6d>rareza y suma <reset><#ffd439><bonus> <reset><#6d6d6d>de peso'
+    - ''
+    - '<#ffd439><probabilidad> <reset><#6d6d6d>de probabilidad de mejorar un pescado'
+    - '<#6d6d6d>sube <reset><#ffd439><escalones> nivel de <reset><#6d6d6d>rareza y suma <reset><#ffd439><bonus> <reset><#6d6d6d>de peso'
     - '<#6d6d6d>se gasta un cubo solo al actuar'
+    - '<#6d6d6d>uso automatico con tener en el inventario'
 
   repair-lore:
     - '<#5ec8d8>✎ <reset><#5ec8d8>repara cañas'
@@ -163,7 +168,7 @@ repair:
 
 sell:
   usage: '<pre:error><white>usa <reset><#b6d9d8>`/pesca sell hand` <reset><#6d6d6d>o <reset><#b6d9d8>`/pesca sell all`'
-  nothing: '<pre:error><white>no llevas peces del torneo que vender'
+  nothing: '<pre:error><white>no llevas peces del que vender'
   done: '<pre:banco><white>has vendido <reset><#ffd439><cantidad> <reset><white>peces por <reset><#85bb65><total>'
 
 # ---------------------------------------------------------------------------
@@ -173,12 +178,12 @@ top:
   header-live:
     - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
     - '<pre:torneo><white>clasificacion <reset><#6d6d6d>• <white>quedan <reset><#fc54fc><tiempo>'
-    - ''
+    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
 
   header-last:
     - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '<pre:torneo><white>ultimo torneo <reset><#6d6d6d>• <white>el proximo en <reset><#fc54fc><proximo>'
-    - ''
+    - '<pre:torneo><white>no hay torneo activo <reset><#6d6d6d>• <white>el proximo sera en <reset><#fc54fc><proximo>'
+    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
 
   none:
     - '<pre:torneo><white>todavia no se ha jugado ningun torneo'
@@ -205,9 +210,12 @@ help:
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca shop` <reset><#6d6d6d>— <white>tienda de pesca'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca sell hand` <reset><#6d6d6d>— <white>vende el pez de la mano'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca sell all` <reset><#6d6d6d>— <white>vende todos tus peces'
+    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    
 
   admin:
     - ''
+    - ' <reset><#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca admin loot` <reset><#6d6d6d>— <white>botin del ganador'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca admin setarea` <reset><#6d6d6d>— <white>define la zona de pesca'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca admin area` <reset><#6d6d6d>— <white>muestra la zona actual'
@@ -218,6 +226,7 @@ help:
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca admin broadcasts` <reset><#6d6d6d>`true` / `false` / `debug`'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca admin info` <reset><#6d6d6d>— <white>estado del plugin'
     - ' <#6d6d6d>• <reset><#b6d9d8>`/pesca admin reload`'
+    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
 
 # ---------------------------------------------------------------------------
 #  Administracion

@@ -45,7 +45,7 @@ tournament:
   # true / false / debug  — se puede cambiar en caliente con /pesca admin broadcasts
   broadcasts: true
   # Avisos de "quedan X" antes de que termine el torneo.
-  reminders: [1h, 30m, 10m, 5m, 1m]
+  reminders: []
   # Cuantos puestos muestra /pesca top
   top-size: 10
   # Si el ganador esta desconectado, el botin se guarda y se entrega al entrar.
@@ -69,32 +69,32 @@ rarities:
     display: 'comun'
     color: '#a8b4b4'
     points: 1
-    price-multiplier: 1.0
+    price-multiplier: 1.05
   poco_comun:
     display: 'poco comun'
     color: '#6eff4a'
     points: 3
-    price-multiplier: 1.15
+    price-multiplier: 1.2075
   raro:
     display: 'raro'
     color: '#55a8ff'
     points: 8
-    price-multiplier: 1.35
+    price-multiplier: 1.4175
   epico:
     display: 'epico'
     color: '#c154c1'
     points: 20
-    price-multiplier: 1.6
+    price-multiplier: 1.68
   legendario:
     display: 'legendario'
     color: '#ffb01f'
     points: 50
-    price-multiplier: 2.0
+    price-multiplier: 2.1
   mitico:
     display: 'mitico'
     color: '#ff4f7b'
     points: 120
-    price-multiplier: 2.5
+    price-multiplier: 2.625
 
 # ---------------------------------------------------------------------------
 #  Peces
@@ -182,7 +182,7 @@ fish:
     rarity: poco_comun
     material: COD
     model-data: 1101
-    chance: 48
+    chance: 50.4
     kg: { min: 0.4, max: 3.0 }
     price-per-kg: 12.5
   lubina:
@@ -190,7 +190,7 @@ fish:
     rarity: poco_comun
     material: COD
     model-data: 1102
-    chance: 46
+    chance: 48.3
     kg: { min: 0.5, max: 4.5 }
     price-per-kg: 9.0
   salmonete:
@@ -198,7 +198,7 @@ fish:
     rarity: poco_comun
     material: COD
     model-data: 1103
-    chance: 45
+    chance: 47.25
     kg: { min: 0.15, max: 0.9 }
     price-per-kg: 48.0
   bonito:
@@ -206,7 +206,7 @@ fish:
     rarity: poco_comun
     material: COD
     model-data: 1104
-    chance: 44
+    chance: 46.2
     kg: { min: 1.5, max: 8.0 }
     price-per-kg: 5.75
   lucio:
@@ -214,7 +214,7 @@ fish:
     rarity: poco_comun
     material: COD
     model-data: 1105
-    chance: 42
+    chance: 44.1
     kg: { min: 1.0, max: 9.0 }
     price-per-kg: 5.5
   anguila:
@@ -222,7 +222,7 @@ fish:
     rarity: poco_comun
     material: SALMON
     model-data: 1106
-    chance: 40
+    chance: 42
     kg: { min: 0.3, max: 2.0 }
     price-per-kg: 27.5
   salmon:
@@ -230,7 +230,7 @@ fish:
     rarity: poco_comun
     material: SALMON
     model-data: 1107
-    chance: 40
+    chance: 42
     kg: { min: 1.0, max: 7.0 }
     price-per-kg: 8.25
   tilapia:
@@ -238,7 +238,7 @@ fish:
     rarity: poco_comun
     material: TROPICAL_FISH
     model-data: 1108
-    chance: 38
+    chance: 39.9
     kg: { min: 0.3, max: 2.0 }
     price-per-kg: 31.5
 
@@ -248,7 +248,7 @@ fish:
     rarity: raro
     material: COD
     model-data: 1201
-    chance: 17
+    chance: 17.85
     kg: { min: 1.0, max: 8.0 }
     price-per-kg: 74.0
   mero:
@@ -256,7 +256,7 @@ fish:
     rarity: raro
     material: COD
     model-data: 1202
-    chance: 16
+    chance: 16.8
     kg: { min: 2.0, max: 20.0 }
     price-per-kg: 32.5
   corvina:
@@ -264,7 +264,7 @@ fish:
     rarity: raro
     material: COD
     model-data: 1203
-    chance: 16
+    chance: 16.8
     kg: { min: 1.5, max: 14.0 }
     price-per-kg: 49.0
   pargo_rojo:
@@ -272,7 +272,7 @@ fish:
     rarity: raro
     material: TROPICAL_FISH
     model-data: 1204
-    chance: 15
+    chance: 15.75
     kg: { min: 1.0, max: 9.0 }
     price-per-kg: 85.0
   raya:
@@ -280,7 +280,7 @@ fish:
     rarity: raro
     material: COD
     model-data: 1205
-    chance: 14
+    chance: 14.7
     kg: { min: 3.0, max: 20.0 }
     price-per-kg: 41.5
   pez_espada:
@@ -288,7 +288,7 @@ fish:
     rarity: raro
     material: COD
     model-data: 1206
-    chance: 13
+    chance: 13.65
     kg: { min: 20.0, max: 120.0 }
     price-per-kg: 7.65
   dorado:
@@ -296,7 +296,7 @@ fish:
     rarity: raro
     material: TROPICAL_FISH
     model-data: 1207
-    chance: 13
+    chance: 13.65
     kg: { min: 3.0, max: 22.0 }
     price-per-kg: 46.0
 
@@ -306,7 +306,7 @@ fish:
     rarity: epico
     material: COD
     model-data: 1301
-    chance: 4.5
+    chance: 4.725
     kg: { min: 40.0, max: 320.0 }
     price-per-kg: 9.5
   marlin_azul:
@@ -314,7 +314,7 @@ fish:
     rarity: epico
     material: COD
     model-data: 1302
-    chance: 4.0
+    chance: 4.2
     kg: { min: 60.0, max: 350.0 }
     price-per-kg: 10.5
   tiburon_martillo:
@@ -322,7 +322,7 @@ fish:
     rarity: epico
     material: COD
     model-data: 1303
-    chance: 4.5
+    chance: 4.725
     kg: { min: 40.0, max: 250.0 }
     price-per-kg: 13.0
   pez_luna:
@@ -330,7 +330,7 @@ fish:
     rarity: epico
     material: PUFFERFISH
     model-data: 1304
-    chance: 4.0
+    chance: 4.2
     kg: { min: 60.0, max: 350.0 }
     price-per-kg: 11.5
   esturion_beluga:
@@ -338,7 +338,7 @@ fish:
     rarity: epico
     material: SALMON
     model-data: 1305
-    chance: 3.5
+    chance: 3.675
     kg: { min: 50.0, max: 400.0 }
     price-per-kg: 11.5
 
@@ -348,7 +348,7 @@ fish:
     rarity: legendario
     material: COD
     model-data: 1401
-    chance: 1.3
+    chance: 1.365
     kg: { min: 30.0, max: 90.0 }
     price-per-kg: 132.0
   pez_remo:
@@ -356,7 +356,7 @@ fish:
     rarity: legendario
     material: COD
     model-data: 1402
-    chance: 1.2
+    chance: 1.26
     kg: { min: 70.0, max: 270.0 }
     price-per-kg: 51.0
   tiburon_duende:
@@ -364,7 +364,7 @@ fish:
     rarity: legendario
     material: COD
     model-data: 1403
-    chance: 1.0
+    chance: 1.05
     kg: { min: 45.0, max: 210.0 }
     price-per-kg: 76.0
   calamar_gigante:
@@ -372,7 +372,7 @@ fish:
     rarity: legendario
     material: TROPICAL_FISH
     model-data: 1404
-    chance: 0.9
+    chance: 0.945
     kg: { min: 55.0, max: 275.0 }
     price-per-kg: 65.0
 
@@ -382,7 +382,7 @@ fish:
     rarity: mitico
     material: COD
     model-data: 1501
-    chance: 0.30
+    chance: 0.315
     kg: { min: 400.0, max: 2000.0 }
     price-per-kg: 18.0
   kraken_abisal:
@@ -390,7 +390,7 @@ fish:
     rarity: mitico
     material: TROPICAL_FISH
     model-data: 1502
-    chance: 0.25
+    chance: 0.2625
     kg: { min: 500.0, max: 2500.0 }
     price-per-kg: 16.0
   sirena_abisal:
@@ -398,7 +398,7 @@ fish:
     rarity: mitico
     material: PUFFERFISH
     model-data: 1503
-    chance: 0.15
+    chance: 0.1575
     kg: { min: 20.0, max: 110.0 }
     price-per-kg: 400.0
   pez_dorado_ancestral:
@@ -406,7 +406,7 @@ fish:
     rarity: mitico
     material: TROPICAL_FISH
     model-data: 1504
-    chance: 0.10
+    chance: 0.105
     kg: { min: 1.0, max: 5.0 }
     price-per-kg: 9600.0
 
@@ -419,11 +419,11 @@ fish:
 # ---------------------------------------------------------------------------
 bait:
   # Probabilidad de que el cebo actue: 1 entre N capturas.
-  chance-one-in: 40
+  chance-one-in: 38
   # Escalones de rareza que sube la pieza (segun el orden de `rarities`).
   rarity-bump: 1
   # Peso extra que gana la pieza. 0.35 = +35 %
-  weight-bonus: 0.35
+  weight-bonus: 0.3675
   # Gastar un cubo cuando actua. Con `false` el cebo es permanente.
   consume-on-proc: true
 
@@ -435,7 +435,7 @@ bait:
 # ---------------------------------------------------------------------------
 repair:
   # Durabilidad que recupera la caña. 0.25 = 25 % del total.
-  percent: 0.25
+  percent: 0.2625
 
 # ---------------------------------------------------------------------------
 #  Nombres de encantamientos

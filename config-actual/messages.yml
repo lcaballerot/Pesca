@@ -24,13 +24,18 @@
 #    #ffd439  valor secundario (cantidades, puestos, horas)
 # ============================================================================
 
-# Bloque icono + etiqueta + bullet. Se insertan con <pre:nombre>.
+# Prefijos. Se insertan con <pre:nombre>.
+# Desde el 2026-10-08 TODOS los mensajes de Pesca llevan el prefijo general de MineToy
+# (el mismo de Core-ZMenu, AirCore y Core-Vote): «ᴍɪɴᴇᴛᴏʏ »». Los cinco nombres antiguos
+# (pesca, torneo, error, banco, sistema) se conservan como alias del mismo bloque para no
+# tocar cada linea; si algun dia se quiere volver a distinguirlos, basta con cambiarlos aqui.
 prefixes:
-  pesca: ' 🎣 <reset><#5ec8d8><bold>pesca <reset><#6d6d6d>• '
-  torneo: ' 🏆 <reset><#ffb01f><bold>torneo <reset><#6d6d6d>• '
-  error: ' ✘ <reset><#c93434><bold>error <reset><#6d6d6d>• '
-  banco: ' ⛃ <reset><#85bb65><bold>banco <reset><#6d6d6d>• '
-  sistema: ' ✔ <reset><#fae7b5><bold>sistema <reset><#6d6d6d>• '
+  minetoy: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  pesca: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  torneo: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  error: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  banco: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
+  sistema: ' <#CDB4FF><bold>ᴍɪɴᴇᴛᴏʏ</bold> <reset><gray>» '
 
 # ---------------------------------------------------------------------------
 #  El pez como objeto
@@ -65,13 +70,10 @@ fishing:
 #  Torneo
 # ---------------------------------------------------------------------------
 tournament:
+  # Una sola linea con el prefijo general de MineToy. `/warp pesca` va entre acentos
+  # graves para que el nombre del warp no pase a versalitas y siga siendo tecleable.
   start:
-    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
-    - '<pre:torneo><white>ha empezado el torneo de pesca'
-    - ' <#6d6d6d>• <white>duracion <reset><#fc54fc><duracion>'
-    - ' <#6d6d6d>• <white>pesca en <reset><#b6d9d8>`/warp pesca`'
-    - ' <#6d6d6d>• <white>clasificacion en <reset><#b6d9d8>`/pesca top`'
-    - ' <#6d6d6d>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬'
+    - '<pre:minetoy><white>¡el torneo de pesca comenzo en el <reset><#b6d9d8>`/warp pesca`<reset><white>!'
 
   reminder: '<pre:torneo><white>quedan <reset><#fc54fc><tiempo> <reset><white>de torneo'
 
