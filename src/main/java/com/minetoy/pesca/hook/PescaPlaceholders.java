@@ -1,5 +1,6 @@
 package com.minetoy.pesca.hook;
 
+import com.minetoy.pesca.text.Nombres;
 import com.minetoy.pesca.PescaPlugin;
 import com.minetoy.pesca.storage.model.Score;
 import com.minetoy.pesca.text.SmallCaps;
@@ -107,7 +108,7 @@ public final class PescaPlaceholders extends PlaceholderExpansion {
             return "<#6d6d6d>" + small("nadie todavia");
         }
         Score score = ranking.get(position - 1);
-        return score.name + " <#6d6d6d>— <#b6d9d8>" + Numbers.plain(score.points) + " " + small("pts");
+        return Nombres.ranked(score.uuid, score.name) + " <#6d6d6d>— <#b6d9d8>" + Numbers.plain(score.points) + " " + small("pts");
     }
 
     private String small(String text) {

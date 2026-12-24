@@ -1,5 +1,6 @@
 package com.minetoy.pesca.command;
 
+import com.minetoy.pesca.text.Nombres;
 import com.minetoy.pesca.PescaPlugin;
 import com.minetoy.pesca.area.Area;
 import com.minetoy.pesca.area.AreaManager;
@@ -119,7 +120,7 @@ public final class PescaCommand implements CommandExecutor, TabCompleter {
             Score score = ranking.get(i);
             msg.send(sender, positionKey(i + 1),
                     Msg.p("puesto", String.valueOf(i + 1)),
-                    Msg.p("jugador", score.name),
+                    Msg.p("jugador", Nombres.ranked(score.uuid, score.name)),
                     Msg.p("puntos", Numbers.plain(score.points)),
                     Msg.p("capturas", Numbers.plain(score.catches)),
                     Msg.p("record", Numbers.kg(score.bestKg)));

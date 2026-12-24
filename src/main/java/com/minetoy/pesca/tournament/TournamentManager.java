@@ -1,5 +1,6 @@
 package com.minetoy.pesca.tournament;
 
+import com.minetoy.pesca.text.Nombres;
 import com.minetoy.pesca.PescaPlugin;
 import com.minetoy.pesca.config.PescaConfig;
 import com.minetoy.pesca.effect.WinnerEffects;
@@ -298,7 +299,7 @@ public final class TournamentManager {
                     Msg.p("proximo", Durations.format(frequency))));
         } else {
             broadcast(msg.getList("tournament.end-winner",
-                    Msg.p("jugador", winner.name),
+                    Msg.p("jugador", Nombres.ranked(winner.uuid, winner.name)),
                     Msg.p("puntos", Numbers.plain(winner.points)),
                     Msg.p("capturas", Numbers.plain(winner.catches)),
                     Msg.p("proximo", Durations.format(frequency))));
@@ -307,7 +308,7 @@ public final class TournamentManager {
                 Score s = ranking.get(i);
                 broadcast(msg.get("tournament.end-runner-up",
                         Msg.p("puesto", String.valueOf(i + 1)),
-                        Msg.p("jugador", s.name),
+                        Msg.p("jugador", Nombres.ranked(s.uuid, s.name)),
                         Msg.p("puntos", Numbers.plain(s.points))));
             }
 
@@ -391,8 +392,8 @@ public final class TournamentManager {
             return;
         }
         Score score = scores.computeIfAbsent(player.getUniqueId(),
-                id -> new Score(id, player.getName()));
-        score.name = player.getName();
+                id -> new Score(id, Nombres.of(player)));
+        score.name = Nombres.of(player);
         score.points += caught.points();
         score.catches++;
         if (caught.kg() > score.bestKg) {
