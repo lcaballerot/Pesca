@@ -1,5 +1,6 @@
 package com.minetoy.pesca.listener;
 
+import com.minetoy.pesca.text.Nombres;
 import com.minetoy.pesca.area.AreaManager;
 import com.minetoy.pesca.config.PescaConfig;
 import com.minetoy.pesca.fish.FishFactory;
@@ -83,7 +84,7 @@ public final class FishingListener implements Listener {
         boolean baited = afterBait.enhanced();
         caught = afterBait;
 
-        caughtEntity.setItemStack(factory.toItem(caught, player.getName()));
+        caughtEntity.setItemStack(factory.toItem(caught, Nombres.of(player)));
 
         tournament.record(player, caught);
 
@@ -137,7 +138,7 @@ public final class FishingListener implements Listener {
             return;
         }
         tournament.broadcast(msg.get("fishing.announce",
-                Msg.p("jugador", player.getName()),
+                Msg.p("jugador", Nombres.of(player)),
                 Msg.c("pez", factory.coloredName(caught.fish(), caught.rarity())),
                 Msg.c("rareza", factory.coloredRarity(caught.rarity())),
                 Msg.p("kg", Numbers.kg(caught.kg()))));
